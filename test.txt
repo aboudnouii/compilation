@@ -1,0 +1,16 @@
+INTEGER x;
+ARRAY arr[10];
+FUNCTION myfunc(x, y)
+    INTEGER x;
+    INTEGER y;
+{
+    x = 5;
+    IF x == 5 THEN
+        WRITE(x);
+    ELSE
+        x = 10;
+    WHILE x < 10 DO
+        x = x + 1;
+    RETURN x;
+}
+.

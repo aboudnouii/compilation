@@ -1,0 +1,1338 @@
+State 99 conflicts: 1 shift/reduce
+
+
+Grammar
+
+    0 $accept: Program $end
+
+    1 Program: VarDecl Program
+    2        | ArrDecl Program
+    3        | FuncDecl '.'
+    4        | /* empty */
+
+    5 VarDecl: INTEGER IDENTIF ';'
+
+    6 ArrDecl: ARRAY IDENTIF '[' NUMBER ']' ';'
+
+    7 FuncDecl: FUNCTION IDENTIF '(' Args ')' VarDecl Bloclnst
+
+    8 Args: /* empty */
+    9     | exp
+   10     | exp ',' Args
+
+   11 Inst: Asslnst
+   12     | Bloclnst
+   13     | Iflnst
+   14     | Whlnst
+   15     | Callnst
+   16     | Retulnst
+   17     | Wlnst
+   18     | Emlnst
+
+   19 Asslnst: IDENTIF '=' exp ';'
+   20        | IDENTIF '[' exp ']' '=' exp ';'
+
+   21 Bloclnst: '{' Inst '}'
+   22         | '{' '}'
+
+   23 Iflnst: IF exp THEN Inst
+   24       | IF exp THEN Inst ELSE Inst
+
+   25 Whlnst: WHILE exp DO Inst
+
+   26 Callnst: IDENTIF '(' Args ')' ';'
+
+   27 Retulnst: RETURN exp ';'
+
+   28 Wlnst: WRITE '(' exp ')' ';'
+
+   29 Emlnst: ';'
+
+   30 exp: conj
+   31    | exp OR conj
+
+   32 conj: comp
+   33     | conj AND comp
+
+   34 comp: expArith
+   35     | expArith EQUAL expArith
+   36     | expArith DIFFERENT expArith
+   37     | expArith '<' expArith
+   38     | expArith INFEG expArith
+
+   39 expArith: terme
+   40         | expArith '+' terme
+   41         | expArith '-' terme
+
+   42 terme: factor
+   43      | terme '*' factor
+   44      | terme '/' factor
+
+   45 factor: '(' exp ')'
+   46       | NUMBER
+   47       | IDENTIF
+   48       | IDENTIF '[' exp ']'
+   49       | IDENTIF '(' Args ')'
+   50       | READY '!'
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+'!' (33) 50
+'(' (40) 7 26 28 45 49
+')' (41) 7 26 28 45 49
+'*' (42) 43
+'+' (43) 40
+',' (44) 10
+'-' (45) 41
+'.' (46) 3
+'/' (47) 44
+';' (59) 5 6 19 20 26 27 28 29
+'<' (60) 37
+'=' (61) 19 20
+'[' (91) 6 20 48
+']' (93) 6 20 48
+'{' (123) 21 22
+'}' (125) 21 22
+error (256)
+INTEGER (258) 5
+ARRAY (259) 6
+FUNCTION (260) 7
+RETURN (261) 27
+WRITE (262) 28
+IF (263) 23 24
+THEN (264) 23 24
+ELSE (265) 24
+WHILE (266) 25
+DO (267) 25
+OR (268) 31
+AND (269) 33
+EQUAL (270) 35
+DIFFERENT (271) 36
+INFEG (272) 38
+READY (273) 50
+NUMBER (274) 6 46
+IDENTIF (275) 5 6 7 19 20 26 47 48 49
+
+
+Nonterminals, with rules where they appear
+
+$accept (37)
+    on left: 0
+Program (38)
+    on left: 1 2 3 4, on right: 0 1 2
+VarDecl (39)
+    on left: 5, on right: 1 7
+ArrDecl (40)
+    on left: 6, on right: 2
+FuncDecl (41)
+    on left: 7, on right: 3
+Args (42)
+    on left: 8 9 10, on right: 7 10 26 49
+Inst (43)
+    on left: 11 12 13 14 15 16 17 18, on right: 21 23 24 25
+Asslnst (44)
+    on left: 19 20, on right: 11
+Bloclnst (45)
+    on left: 21 22, on right: 7 12
+Iflnst (46)
+    on left: 23 24, on right: 13
+Whlnst (47)
+    on left: 25, on right: 14
+Callnst (48)
+    on left: 26, on right: 15
+Retulnst (49)
+    on left: 27, on right: 16
+Wlnst (50)
+    on left: 28, on right: 17
+Emlnst (51)
+    on left: 29, on right: 18
+exp (52)
+    on left: 30 31, on right: 9 10 19 20 23 24 25 27 28 31 45 48
+conj (53)
+    on left: 32 33, on right: 30 31 33
+comp (54)
+    on left: 34 35 36 37 38, on right: 32 33
+expArith (55)
+    on left: 39 40 41, on right: 34 35 36 37 38 40 41
+terme (56)
+    on left: 42 43 44, on right: 39 40 41 43 44
+factor (57)
+    on left: 45 46 47 48 49 50, on right: 42 43 44
+
+
+state 0
+
+    0 $accept: . Program $end
+
+    INTEGER   shift, and go to state 1
+    ARRAY     shift, and go to state 2
+    FUNCTION  shift, and go to state 3
+
+    $default  reduce using rule 4 (Program)
+
+    Program   go to state 4
+    VarDecl   go to state 5
+    ArrDecl   go to state 6
+    FuncDecl  go to state 7
+
+
+state 1
+
+    5 VarDecl: INTEGER . IDENTIF ';'
+
+    IDENTIF  shift, and go to state 8
+
+
+state 2
+
+    6 ArrDecl: ARRAY . IDENTIF '[' NUMBER ']' ';'
+
+    IDENTIF  shift, and go to state 9
+
+
+state 3
+
+    7 FuncDecl: FUNCTION . IDENTIF '(' Args ')' VarDecl Bloclnst
+
+    IDENTIF  shift, and go to state 10
+
+
+state 4
+
+    0 $accept: Program . $end
+
+    $end  shift, and go to state 11
+
+
+state 5
+
+    1 Program: VarDecl . Program
+
+    INTEGER   shift, and go to state 1
+    ARRAY     shift, and go to state 2
+    FUNCTION  shift, and go to state 3
+
+    $default  reduce using rule 4 (Program)
+
+    Program   go to state 12
+    VarDecl   go to state 5
+    ArrDecl   go to state 6
+    FuncDecl  go to state 7
+
+
+state 6
+
+    2 Program: ArrDecl . Program
+
+    INTEGER   shift, and go to state 1
+    ARRAY     shift, and go to state 2
+    FUNCTION  shift, and go to state 3
+
+    $default  reduce using rule 4 (Program)
+
+    Program   go to state 13
+    VarDecl   go to state 5
+    ArrDecl   go to state 6
+    FuncDecl  go to state 7
+
+
+state 7
+
+    3 Program: FuncDecl . '.'
+
+    '.'  shift, and go to state 14
+
+
+state 8
+
+    5 VarDecl: INTEGER IDENTIF . ';'
+
+    ';'  shift, and go to state 15
+
+
+state 9
+
+    6 ArrDecl: ARRAY IDENTIF . '[' NUMBER ']' ';'
+
+    '['  shift, and go to state 16
+
+
+state 10
+
+    7 FuncDecl: FUNCTION IDENTIF . '(' Args ')' VarDecl Bloclnst
+
+    '('  shift, and go to state 17
+
+
+state 11
+
+    0 $accept: Program $end .
+
+    $default  accept
+
+
+state 12
+
+    1 Program: VarDecl Program .
+
+    $default  reduce using rule 1 (Program)
+
+
+state 13
+
+    2 Program: ArrDecl Program .
+
+    $default  reduce using rule 2 (Program)
+
+
+state 14
+
+    3 Program: FuncDecl '.' .
+
+    $default  reduce using rule 3 (Program)
+
+
+state 15
+
+    5 VarDecl: INTEGER IDENTIF ';' .
+
+    $default  reduce using rule 5 (VarDecl)
+
+
+state 16
+
+    6 ArrDecl: ARRAY IDENTIF '[' . NUMBER ']' ';'
+
+    NUMBER  shift, and go to state 18
+
+
+state 17
+
+    7 FuncDecl: FUNCTION IDENTIF '(' . Args ')' VarDecl Bloclnst
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    $default  reduce using rule 8 (Args)
+
+    Args      go to state 23
+    exp       go to state 24
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 18
+
+    6 ArrDecl: ARRAY IDENTIF '[' NUMBER . ']' ';'
+
+    ']'  shift, and go to state 30
+
+
+state 19
+
+   50 factor: READY . '!'
+
+    '!'  shift, and go to state 31
+
+
+state 20
+
+   46 factor: NUMBER .
+
+    $default  reduce using rule 46 (factor)
+
+
+state 21
+
+   47 factor: IDENTIF .
+   48       | IDENTIF . '[' exp ']'
+   49       | IDENTIF . '(' Args ')'
+
+    '['  shift, and go to state 32
+    '('  shift, and go to state 33
+
+    $default  reduce using rule 47 (factor)
+
+
+state 22
+
+   45 factor: '(' . exp ')'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 34
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 23
+
+    7 FuncDecl: FUNCTION IDENTIF '(' Args . ')' VarDecl Bloclnst
+
+    ')'  shift, and go to state 35
+
+
+state 24
+
+    9 Args: exp .
+   10     | exp . ',' Args
+   31 exp: exp . OR conj
+
+    OR   shift, and go to state 36
+    ','  shift, and go to state 37
+
+    $default  reduce using rule 9 (Args)
+
+
+state 25
+
+   30 exp: conj .
+   33 conj: conj . AND comp
+
+    AND  shift, and go to state 38
+
+    $default  reduce using rule 30 (exp)
+
+
+state 26
+
+   32 conj: comp .
+
+    $default  reduce using rule 32 (conj)
+
+
+state 27
+
+   34 comp: expArith .
+   35     | expArith . EQUAL expArith
+   36     | expArith . DIFFERENT expArith
+   37     | expArith . '<' expArith
+   38     | expArith . INFEG expArith
+   40 expArith: expArith . '+' terme
+   41         | expArith . '-' terme
+
+    EQUAL      shift, and go to state 39
+    DIFFERENT  shift, and go to state 40
+    INFEG      shift, and go to state 41
+    '<'        shift, and go to state 42
+    '+'        shift, and go to state 43
+    '-'        shift, and go to state 44
+
+    $default  reduce using rule 34 (comp)
+
+
+state 28
+
+   39 expArith: terme .
+   43 terme: terme . '*' factor
+   44      | terme . '/' factor
+
+    '*'  shift, and go to state 45
+    '/'  shift, and go to state 46
+
+    $default  reduce using rule 39 (expArith)
+
+
+state 29
+
+   42 terme: factor .
+
+    $default  reduce using rule 42 (terme)
+
+
+state 30
+
+    6 ArrDecl: ARRAY IDENTIF '[' NUMBER ']' . ';'
+
+    ';'  shift, and go to state 47
+
+
+state 31
+
+   50 factor: READY '!' .
+
+    $default  reduce using rule 50 (factor)
+
+
+state 32
+
+   48 factor: IDENTIF '[' . exp ']'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 48
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 33
+
+   49 factor: IDENTIF '(' . Args ')'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    $default  reduce using rule 8 (Args)
+
+    Args      go to state 49
+    exp       go to state 24
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 34
+
+   31 exp: exp . OR conj
+   45 factor: '(' exp . ')'
+
+    OR   shift, and go to state 36
+    ')'  shift, and go to state 50
+
+
+state 35
+
+    7 FuncDecl: FUNCTION IDENTIF '(' Args ')' . VarDecl Bloclnst
+
+    INTEGER  shift, and go to state 1
+
+    VarDecl  go to state 51
+
+
+state 36
+
+   31 exp: exp OR . conj
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    conj      go to state 52
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 37
+
+   10 Args: exp ',' . Args
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    $default  reduce using rule 8 (Args)
+
+    Args      go to state 53
+    exp       go to state 24
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 38
+
+   33 conj: conj AND . comp
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    comp      go to state 54
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 39
+
+   35 comp: expArith EQUAL . expArith
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    expArith  go to state 55
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 40
+
+   36 comp: expArith DIFFERENT . expArith
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    expArith  go to state 56
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 41
+
+   38 comp: expArith INFEG . expArith
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    expArith  go to state 57
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 42
+
+   37 comp: expArith '<' . expArith
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    expArith  go to state 58
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 43
+
+   40 expArith: expArith '+' . terme
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    terme   go to state 59
+    factor  go to state 29
+
+
+state 44
+
+   41 expArith: expArith '-' . terme
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    terme   go to state 60
+    factor  go to state 29
+
+
+state 45
+
+   43 terme: terme '*' . factor
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    factor  go to state 61
+
+
+state 46
+
+   44 terme: terme '/' . factor
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    factor  go to state 62
+
+
+state 47
+
+    6 ArrDecl: ARRAY IDENTIF '[' NUMBER ']' ';' .
+
+    $default  reduce using rule 6 (ArrDecl)
+
+
+state 48
+
+   31 exp: exp . OR conj
+   48 factor: IDENTIF '[' exp . ']'
+
+    OR   shift, and go to state 36
+    ']'  shift, and go to state 63
+
+
+state 49
+
+   49 factor: IDENTIF '(' Args . ')'
+
+    ')'  shift, and go to state 64
+
+
+state 50
+
+   45 factor: '(' exp ')' .
+
+    $default  reduce using rule 45 (factor)
+
+
+state 51
+
+    7 FuncDecl: FUNCTION IDENTIF '(' Args ')' VarDecl . Bloclnst
+
+    '{'  shift, and go to state 65
+
+    Bloclnst  go to state 66
+
+
+state 52
+
+   31 exp: exp OR conj .
+   33 conj: conj . AND comp
+
+    AND  shift, and go to state 38
+
+    $default  reduce using rule 31 (exp)
+
+
+state 53
+
+   10 Args: exp ',' Args .
+
+    $default  reduce using rule 10 (Args)
+
+
+state 54
+
+   33 conj: conj AND comp .
+
+    $default  reduce using rule 33 (conj)
+
+
+state 55
+
+   35 comp: expArith EQUAL expArith .
+   40 expArith: expArith . '+' terme
+   41         | expArith . '-' terme
+
+    '+'  shift, and go to state 43
+    '-'  shift, and go to state 44
+
+    $default  reduce using rule 35 (comp)
+
+
+state 56
+
+   36 comp: expArith DIFFERENT expArith .
+   40 expArith: expArith . '+' terme
+   41         | expArith . '-' terme
+
+    '+'  shift, and go to state 43
+    '-'  shift, and go to state 44
+
+    $default  reduce using rule 36 (comp)
+
+
+state 57
+
+   38 comp: expArith INFEG expArith .
+   40 expArith: expArith . '+' terme
+   41         | expArith . '-' terme
+
+    '+'  shift, and go to state 43
+    '-'  shift, and go to state 44
+
+    $default  reduce using rule 38 (comp)
+
+
+state 58
+
+   37 comp: expArith '<' expArith .
+   40 expArith: expArith . '+' terme
+   41         | expArith . '-' terme
+
+    '+'  shift, and go to state 43
+    '-'  shift, and go to state 44
+
+    $default  reduce using rule 37 (comp)
+
+
+state 59
+
+   40 expArith: expArith '+' terme .
+   43 terme: terme . '*' factor
+   44      | terme . '/' factor
+
+    '*'  shift, and go to state 45
+    '/'  shift, and go to state 46
+
+    $default  reduce using rule 40 (expArith)
+
+
+state 60
+
+   41 expArith: expArith '-' terme .
+   43 terme: terme . '*' factor
+   44      | terme . '/' factor
+
+    '*'  shift, and go to state 45
+    '/'  shift, and go to state 46
+
+    $default  reduce using rule 41 (expArith)
+
+
+state 61
+
+   43 terme: terme '*' factor .
+
+    $default  reduce using rule 43 (terme)
+
+
+state 62
+
+   44 terme: terme '/' factor .
+
+    $default  reduce using rule 44 (terme)
+
+
+state 63
+
+   48 factor: IDENTIF '[' exp ']' .
+
+    $default  reduce using rule 48 (factor)
+
+
+state 64
+
+   49 factor: IDENTIF '(' Args ')' .
+
+    $default  reduce using rule 49 (factor)
+
+
+state 65
+
+   21 Bloclnst: '{' . Inst '}'
+   22         | '{' . '}'
+
+    RETURN   shift, and go to state 67
+    WRITE    shift, and go to state 68
+    IF       shift, and go to state 69
+    WHILE    shift, and go to state 70
+    IDENTIF  shift, and go to state 71
+    ';'      shift, and go to state 72
+    '{'      shift, and go to state 65
+    '}'      shift, and go to state 73
+
+    Inst      go to state 74
+    Asslnst   go to state 75
+    Bloclnst  go to state 76
+    Iflnst    go to state 77
+    Whlnst    go to state 78
+    Callnst   go to state 79
+    Retulnst  go to state 80
+    Wlnst     go to state 81
+    Emlnst    go to state 82
+
+
+state 66
+
+    7 FuncDecl: FUNCTION IDENTIF '(' Args ')' VarDecl Bloclnst .
+
+    $default  reduce using rule 7 (FuncDecl)
+
+
+state 67
+
+   27 Retulnst: RETURN . exp ';'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 83
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 68
+
+   28 Wlnst: WRITE . '(' exp ')' ';'
+
+    '('  shift, and go to state 84
+
+
+state 69
+
+   23 Iflnst: IF . exp THEN Inst
+   24       | IF . exp THEN Inst ELSE Inst
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 85
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 70
+
+   25 Whlnst: WHILE . exp DO Inst
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 86
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 71
+
+   19 Asslnst: IDENTIF . '=' exp ';'
+   20        | IDENTIF . '[' exp ']' '=' exp ';'
+   26 Callnst: IDENTIF . '(' Args ')' ';'
+
+    '['  shift, and go to state 87
+    '('  shift, and go to state 88
+    '='  shift, and go to state 89
+
+
+state 72
+
+   29 Emlnst: ';' .
+
+    $default  reduce using rule 29 (Emlnst)
+
+
+state 73
+
+   22 Bloclnst: '{' '}' .
+
+    $default  reduce using rule 22 (Bloclnst)
+
+
+state 74
+
+   21 Bloclnst: '{' Inst . '}'
+
+    '}'  shift, and go to state 90
+
+
+state 75
+
+   11 Inst: Asslnst .
+
+    $default  reduce using rule 11 (Inst)
+
+
+state 76
+
+   12 Inst: Bloclnst .
+
+    $default  reduce using rule 12 (Inst)
+
+
+state 77
+
+   13 Inst: Iflnst .
+
+    $default  reduce using rule 13 (Inst)
+
+
+state 78
+
+   14 Inst: Whlnst .
+
+    $default  reduce using rule 14 (Inst)
+
+
+state 79
+
+   15 Inst: Callnst .
+
+    $default  reduce using rule 15 (Inst)
+
+
+state 80
+
+   16 Inst: Retulnst .
+
+    $default  reduce using rule 16 (Inst)
+
+
+state 81
+
+   17 Inst: Wlnst .
+
+    $default  reduce using rule 17 (Inst)
+
+
+state 82
+
+   18 Inst: Emlnst .
+
+    $default  reduce using rule 18 (Inst)
+
+
+state 83
+
+   27 Retulnst: RETURN exp . ';'
+   31 exp: exp . OR conj
+
+    OR   shift, and go to state 36
+    ';'  shift, and go to state 91
+
+
+state 84
+
+   28 Wlnst: WRITE '(' . exp ')' ';'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 92
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 85
+
+   23 Iflnst: IF exp . THEN Inst
+   24       | IF exp . THEN Inst ELSE Inst
+   31 exp: exp . OR conj
+
+    THEN  shift, and go to state 93
+    OR    shift, and go to state 36
+
+
+state 86
+
+   25 Whlnst: WHILE exp . DO Inst
+   31 exp: exp . OR conj
+
+    DO  shift, and go to state 94
+    OR  shift, and go to state 36
+
+
+state 87
+
+   20 Asslnst: IDENTIF '[' . exp ']' '=' exp ';'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 95
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 88
+
+   26 Callnst: IDENTIF '(' . Args ')' ';'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    $default  reduce using rule 8 (Args)
+
+    Args      go to state 96
+    exp       go to state 24
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 89
+
+   19 Asslnst: IDENTIF '=' . exp ';'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 97
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 90
+
+   21 Bloclnst: '{' Inst '}' .
+
+    $default  reduce using rule 21 (Bloclnst)
+
+
+state 91
+
+   27 Retulnst: RETURN exp ';' .
+
+    $default  reduce using rule 27 (Retulnst)
+
+
+state 92
+
+   28 Wlnst: WRITE '(' exp . ')' ';'
+   31 exp: exp . OR conj
+
+    OR   shift, and go to state 36
+    ')'  shift, and go to state 98
+
+
+state 93
+
+   23 Iflnst: IF exp THEN . Inst
+   24       | IF exp THEN . Inst ELSE Inst
+
+    RETURN   shift, and go to state 67
+    WRITE    shift, and go to state 68
+    IF       shift, and go to state 69
+    WHILE    shift, and go to state 70
+    IDENTIF  shift, and go to state 71
+    ';'      shift, and go to state 72
+    '{'      shift, and go to state 65
+
+    Inst      go to state 99
+    Asslnst   go to state 75
+    Bloclnst  go to state 76
+    Iflnst    go to state 77
+    Whlnst    go to state 78
+    Callnst   go to state 79
+    Retulnst  go to state 80
+    Wlnst     go to state 81
+    Emlnst    go to state 82
+
+
+state 94
+
+   25 Whlnst: WHILE exp DO . Inst
+
+    RETURN   shift, and go to state 67
+    WRITE    shift, and go to state 68
+    IF       shift, and go to state 69
+    WHILE    shift, and go to state 70
+    IDENTIF  shift, and go to state 71
+    ';'      shift, and go to state 72
+    '{'      shift, and go to state 65
+
+    Inst      go to state 100
+    Asslnst   go to state 75
+    Bloclnst  go to state 76
+    Iflnst    go to state 77
+    Whlnst    go to state 78
+    Callnst   go to state 79
+    Retulnst  go to state 80
+    Wlnst     go to state 81
+    Emlnst    go to state 82
+
+
+state 95
+
+   20 Asslnst: IDENTIF '[' exp . ']' '=' exp ';'
+   31 exp: exp . OR conj
+
+    OR   shift, and go to state 36
+    ']'  shift, and go to state 101
+
+
+state 96
+
+   26 Callnst: IDENTIF '(' Args . ')' ';'
+
+    ')'  shift, and go to state 102
+
+
+state 97
+
+   19 Asslnst: IDENTIF '=' exp . ';'
+   31 exp: exp . OR conj
+
+    OR   shift, and go to state 36
+    ';'  shift, and go to state 103
+
+
+state 98
+
+   28 Wlnst: WRITE '(' exp ')' . ';'
+
+    ';'  shift, and go to state 104
+
+
+state 99
+
+   23 Iflnst: IF exp THEN Inst .
+   24       | IF exp THEN Inst . ELSE Inst
+
+    ELSE  shift, and go to state 105
+
+    ELSE      [reduce using rule 23 (Iflnst)]
+    $default  reduce using rule 23 (Iflnst)
+
+
+state 100
+
+   25 Whlnst: WHILE exp DO Inst .
+
+    $default  reduce using rule 25 (Whlnst)
+
+
+state 101
+
+   20 Asslnst: IDENTIF '[' exp ']' . '=' exp ';'
+
+    '='  shift, and go to state 106
+
+
+state 102
+
+   26 Callnst: IDENTIF '(' Args ')' . ';'
+
+    ';'  shift, and go to state 107
+
+
+state 103
+
+   19 Asslnst: IDENTIF '=' exp ';' .
+
+    $default  reduce using rule 19 (Asslnst)
+
+
+state 104
+
+   28 Wlnst: WRITE '(' exp ')' ';' .
+
+    $default  reduce using rule 28 (Wlnst)
+
+
+state 105
+
+   24 Iflnst: IF exp THEN Inst ELSE . Inst
+
+    RETURN   shift, and go to state 67
+    WRITE    shift, and go to state 68
+    IF       shift, and go to state 69
+    WHILE    shift, and go to state 70
+    IDENTIF  shift, and go to state 71
+    ';'      shift, and go to state 72
+    '{'      shift, and go to state 65
+
+    Inst      go to state 108
+    Asslnst   go to state 75
+    Bloclnst  go to state 76
+    Iflnst    go to state 77
+    Whlnst    go to state 78
+    Callnst   go to state 79
+    Retulnst  go to state 80
+    Wlnst     go to state 81
+    Emlnst    go to state 82
+
+
+state 106
+
+   20 Asslnst: IDENTIF '[' exp ']' '=' . exp ';'
+
+    READY    shift, and go to state 19
+    NUMBER   shift, and go to state 20
+    IDENTIF  shift, and go to state 21
+    '('      shift, and go to state 22
+
+    exp       go to state 109
+    conj      go to state 25
+    comp      go to state 26
+    expArith  go to state 27
+    terme     go to state 28
+    factor    go to state 29
+
+
+state 107
+
+   26 Callnst: IDENTIF '(' Args ')' ';' .
+
+    $default  reduce using rule 26 (Callnst)
+
+
+state 108
+
+   24 Iflnst: IF exp THEN Inst ELSE Inst .
+
+    $default  reduce using rule 24 (Iflnst)
+
+
+state 109
+
+   20 Asslnst: IDENTIF '[' exp ']' '=' exp . ';'
+   31 exp: exp . OR conj
+
+    OR   shift, and go to state 36
+    ';'  shift, and go to state 110
+
+
+state 110
+
+   20 Asslnst: IDENTIF '[' exp ']' '=' exp ';' .
+
+    $default  reduce using rule 20 (Asslnst)
